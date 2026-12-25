@@ -14,10 +14,13 @@ def main():
     os.makedirs("/output", exist_ok=True)
     destination = "/output/entry.png"
     shutil.copyfile(source, destination)
+    # The output is collected as another user, so the file itself (never the
+    # /output directory) is made readable by everyone.
     try:
         os.chmod(destination, 0o644)
     except OSError:
         pass
+    print("wrote", destination)
 
 
 if __name__ == "__main__":
